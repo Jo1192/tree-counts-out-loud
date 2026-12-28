@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>The Tree That Counts Out Loud</title>
+<style>body{font-family:Georgia,serif;background:#10150f;color:#e8e3d3;text-align:center;padding:8vh 6vw}
+#n{font-size:18vw;line-height:1}button{font-size:1.2rem;padding:.6em 1.4em;background:#e8e3d3;border:0;cursor:pointer}
+p{max-width:34em;margin:1em auto;line-height:1.6}</style></head>
+<body><h1>The Tree That Counts Out Loud</h1>
+<p>One knock for every hectare. You can pause it. You cannot speed it up.</p>
+<div id="n">0</div><p id="unit">hectares counted</p>
+<button id="b">Start counting</button>
+<p>Source figure and method are stated beside the counter in the submission documentation.
+The point is duration: loss, given back its time.</p>
+<script>
+let n=0,t=null;const el=document.getElementById('n'),b=document.getElementById('b');
+b.onclick=()=>{if(t){clearInterval(t);t=null;b.textContent='Resume counting';}
+else{t=setInterval(()=>{n++;el.textContent=n.toLocaleString();},900);b.textContent='Pause';}};
+</script></body></html>
